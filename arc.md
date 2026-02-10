@@ -400,3 +400,11 @@ src/tools/days-between/
 2. Extract shared layout primitives (`ToolHeader`, `TrustNotice`, `EditorPanel`) into `shared/components` when duplication becomes clear.
 3. Wire `Providers` into `main.tsx` once cross-tool Redux state is required.
 4. Add error boundaries and loading states around heavy tools (e.g., Monaco-based editors) as the tool catalog grows.
+
+## Deployment & Hosting Notes
+
+- **Netlify SPA Redirects**
+  - The app uses `createBrowserRouter` from React Router for client-side routing (`/`, `/tools/:toolId`, `/support`, `/privacy`, `/contact`).
+  - To ensure direct navigation or reloads on nested routes (e.g., `/contact`, `/privacy`, `/tools/jsonFormatter`) do not return a 404 from Netlify, a `_redirects` file is added under `public/`:
+    - `public/_redirects` contains: `/*   /index.html   200`
+  - This config instructs Netlify to serve `index.html` for all paths and lets the React router resolve the correct page, preventing "Page not found" errors on refresh or deep links without changing any in-app functionality.
